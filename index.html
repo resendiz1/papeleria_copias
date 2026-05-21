@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Papelería y Copias</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+</head>
+<body>
+
+<header class="hero">
+  <div class="container" data-animate="fadeInDown">
+    <h1><i class="fas fa-file-alt"></i> Papelería y Copias</h1>
+    <p>Servicios rápidos, calidad garantizada. Envíanos tus archivos y te cotizamos al instante.</p>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- Servicios -->
+  <section data-animate="fadeInUp">
+    <h2><i class="fas fa-clipboard-list"></i> Servicios</h2>
+    <div class="services-grid">
+      <div class="service-card" data-animate="fadeInUp" data-delay=".1">
+        <div class="service-icon"><i class="fas fa-print"></i></div>
+        <h3>Copias</h3>
+        <p>Blanco y negro / color</p>
+      </div>
+      <div class="service-card" data-animate="fadeInUp" data-delay=".2">
+        <div class="service-icon"><i class="fas fa-print"></i></div>
+        <h3>Impresiones</h3>
+        <p>Documentos, fotos, flyers</p>
+      </div>
+      <div class="service-card" data-animate="fadeInUp" data-delay=".3">
+        <div class="service-icon"><i class="fas fa-layer-group"></i></div>
+        <h3>Engargolados</h3>
+        <p>Pastas y anillados</p>
+      </div>
+      <div class="service-card" data-animate="fadeInUp" data-delay=".4">
+        <div class="service-icon"><i class="fas fa-file-image"></i></div>
+        <h3>Escaneos</h3>
+        <p>Digitalización de documentos</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Catálogo escolar -->
+  <section data-animate="fadeInUp">
+    <h2><i class="fas fa-book-open"></i> Material escolar</h2>
+    <p style="color:#64748b; margin-bottom: 20px;">Agrega productos a tu carrito y pídelos por WhatsApp.</p>
+    <div class="catalog-grid" id="catalogGrid"></div>
+  </section>
+
+
+
+  <!-- Cotizar -->
+  <section data-animate="fadeInUp">
+    <div class="cta-card">
+      <h2><i class="fab fa-whatsapp"></i> Cotiza ahora</h2>
+      <p>Cuéntanos qué necesitas y te respondemos en minutos.</p>
+      <a id="cotizarBtn" href="https://wa.me/522381271940?text=Hola!%20Quisiera%20una%20cotizaci%C3%B3n%20por%20favor." target="_blank" class="btn btn-whatsapp">
+        <i class="fab fa-whatsapp"></i> Cotizar por WhatsApp
+      </a>
+    </div>
+  </section>
+
+  <!-- Contacto -->
+  <section data-animate="fadeInUp">
+    <h2><i class="fas fa-phone-alt"></i> Contacto</h2>
+    <p style="color:#64748b; margin-bottom: 20px;">Estamos listos para ayudarte</p>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="icon"><i class="fab fa-whatsapp"></i></div>
+        <h4>WhatsApp</h4>
+        <a href="https://wa.me/522381271940" target="_blank">238 127 1940</a>
+      </div>
+
+      <div class="contact-card">
+        <div class="icon"><i class="fas fa-phone-alt"></i></div>
+        <h4>Teléfono</h4>
+        <a href="tel:+522211959921">221 195 9921</a>
+      </div>
+      <div class="contact-card">
+        <div class="icon"><i class="fas fa-phone-alt"></i></div>
+        <h4>Teléfono</h4>
+        <a href="tel:+522381271940">238 127 1940</a>
+      </div>
+      <div class="contact-card">
+        <div class="icon"><i class="fas fa-phone-alt"></i></div>
+        <h4>Teléfono</h4>
+        <a href="tel:+522381501369">238 150 1369</a>
+      </div>
+    </div>
+    <div class="form-card">
+      <h3><i class="fas fa-paper-plane"></i> Envíanos un mensaje</h3>
+      <div id="formAlert" class="alert-msg"></div>
+      <div id="formLoader" class="form-loader hidden">
+        <div class="spinner"></div>
+        <span>Enviando...</span>
+      </div>
+      <form id="contactForm">
+        <div class="form-group">
+          <label for="formName">Nombre</label>
+          <input type="text" id="formName" required>
+        </div>
+        <div class="form-group">
+          <label for="formPhone">Teléfono</label>
+          <input type="tel" id="formPhone" required>
+        </div>
+        <div class="form-group">
+          <label for="formEmail">Correo Electrónico</label>
+          <input type="email" id="formEmail">
+        </div>
+        <div class="form-group">
+          <label for="formMessage">Mensaje</label>
+          <textarea id="formMessage" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-whatsapp" style="width:100%; justify-content:center;">
+          <i class="fas fa-paper-plane"></i> Enviar mensaje
+        </button>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<button class="cart-toggle" data-animate="fadeInUp" data-delay="1" id="cartToggle">
+  <i class="fas fa-shopping-cart"></i> Carrito <span class="badge" id="cartBadge">0</span>
+</button>
+
+<div class="cart-overlay" id="cartOverlay"></div>
+<div class="cart-panel" id="cartPanel">
+  <div class="handle"></div>
+  <h3><i class="fas fa-shopping-cart"></i> Tu carrito</h3>
+  <div id="cartItems"></div>
+  <div class="cart-total">
+    <span>Total</span>
+    <span class="total-amount" id="cartTotal">$0</span>
+  </div>
+  <div style="margin-top:16px;">
+    <button id="orderWhatsApp" class="btn btn-whatsapp" style="width:100%; justify-content:center;" disabled>
+      <i class="fab fa-whatsapp"></i> Pedir por WhatsApp
+    </button>
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    <p>© 2026 Papelería y Copias — Servicio rápido y profesional</p>
+    <p style="margin-top:6px; font-size:.8rem; color:#94a3b8;">With <i class="fas fa-heart" style="color:#ef4444;"></i> by &lt;JuanPancho´s&gt;</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
